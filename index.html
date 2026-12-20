@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111522">
+<meta name="description" content="تبدیل اسم و متن فارسی و انگلیسی به استایل‌های خاص Unicode، قاب‌های ظریف و مدل‌های مینیمال.">
+<title>Unicode Name Styler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{font-family:Vazirmatn,Tahoma,sans-serif;color-scheme:dark;--bg:#0b0e17;--text:#f4f5fb;--muted:#a2abc0;--panel:rgba(22,27,42,.68);--panel2:rgba(27,34,52,.88);--line:rgba(180,190,224,.16);--field:rgba(8,12,22,.58);--accent:#a99aff;--accent2:#c0b5ff;--soft:rgba(169,154,255,.15);--shadow:0 24px 80px #0005;--card:rgba(255,255,255,.045);--ok:#68d7b6}
+:root[data-theme=light]{color-scheme:light;--bg:#eef1f8;--text:#20243a;--muted:#747c92;--panel:rgba(255,255,255,.68);--panel2:rgba(255,255,255,.9);--line:rgba(74,83,125,.15);--field:rgba(255,255,255,.8);--accent:#7160d9;--accent2:#5947c5;--soft:rgba(113,96,217,.11);--shadow:0 24px 70px rgba(65,71,112,.14);--card:rgba(255,255,255,.56);--ok:#168b70}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(127,104,235,.18),transparent 34%),radial-gradient(ellipse at 90% 30%,rgba(80,185,190,.11),transparent 32%),var(--bg);transition:background .25s,color .25s}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(150,160,200,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(150,160,200,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+button,input{font:inherit}.shell{width:min(1120px,100%);margin:auto;padding:28px 22px 64px;position:relative}.top{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:23px;font-weight:800;background:linear-gradient(140deg,#a99aff,#6e82db 70%,#57bdb5);box-shadow:0 8px 26px #7e70dc40}.brandname{font-size:18px;font-weight:800}.tagline{font-size:11px;color:var(--muted)}.topright{display:flex;align-items:center;gap:9px}.chip{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);font-size:11px;background:var(--card);backdrop-filter:blur(14px)}.theme{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;color:var(--text);background:var(--panel);backdrop-filter:blur(16px);cursor:pointer;font-size:18px}
+.hero{text-align:center;padding:53px 0 28px}.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--accent2);font-size:11px;margin-bottom:15px;backdrop-filter:blur(12px)}.hero h1{font-size:clamp(28px,5vw,47px);line-height:1.35;margin:0 0 10px;font-weight:800;letter-spacing:-.7px}.gradient{background:linear-gradient(100deg,var(--accent2),#62c9bd);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{margin:0 auto;color:var(--muted);font-size:14px;line-height:2;max-width:570px}
+.glass{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.entry{border-radius:24px;padding:22px;max-width:850px;margin:0 auto}.label{font-size:12px;font-weight:700;display:block;margin-bottom:10px;color:var(--muted)}.name{width:100%;border:1px solid var(--line);border-radius:16px;padding:17px 18px;background:var(--field);color:var(--text);outline:none;font-size:17px;transition:.2s}.name:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--soft)}.name::placeholder{color:var(--muted);opacity:.7}.entryfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.privacy{font-size:11px;line-height:1.8;color:var(--muted)}.clear,.copyall{border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 14px;border-radius:11px;cursor:pointer;font-size:11px}.copyall{background:linear-gradient(110deg,var(--accent),#7f9be8);border:0;color:white;font-weight:700;padding:10px 15px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:34px 0 14px}.sectionhead h2{margin:0;font-size:17px}.count{font-size:11px;color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 15px;cursor:pointer;font-size:11px;backdrop-filter:blur(12px)}.filter.active{background:var(--soft);border-color:var(--accent);color:var(--accent2);font-weight:700}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{min-width:0;border:1px solid var(--line);background:var(--card);border-radius:17px;padding:15px 16px 13px;backdrop-filter:blur(16px);transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--panel2)}.meta{display:flex;align-items:center;justify-content:space-between;gap:8px}.stylename{font-size:11px;font-weight:700;color:var(--muted)}.kind{font-size:9px;border:1px solid var(--line);border-radius:99px;padding:3px 8px;color:var(--accent2)}.sample{font-family:Vazirmatn,"Segoe UI",sans-serif;direction:auto;unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere;min-height:43px;padding:12px 0 9px;font-size:22px;line-height:1.65;color:var(--text)}.cardfoot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}.copy{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:7px 12px;cursor:pointer;font-size:10px}.copy.ok{border-color:var(--ok);color:var(--ok)}.subtle{color:var(--muted);font-size:9px}.empty{display:none;text-align:center;padding:42px 18px;color:var(--muted);border:1px dashed var(--line);border-radius:18px;background:var(--card);line-height:2}.foot{text-align:center;color:var(--muted);font-size:10px;line-height:2.1;margin-top:34px;opacity:.82}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);backdrop-filter:blur(18px);box-shadow:var(--shadow);color:var(--text);font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:680px){.shell{padding:18px 13px 44px}.mark{width:41px;height:41px}.brandname{font-size:15px}.chip{display:none}.hero{padding:42px 6px 25px}.hero p{font-size:12px}.entry{padding:15px;border-radius:19px}.name{font-size:15px;padding:15px}.entryfoot{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr;gap:9px}.card{padding:13px 14px}.sample{font-size:21px}.sectionhead{margin-top:27px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top">
+ <div class="brand"><div class="mark">U</div><div><div class="brandname">Unicode Name Styler</div><div class="tagline">استایل‌های خاص برای اسم و متن</div></div></div>
+ <div class="topright"><span class="chip">100+ styles · فارسی و English</span><button class="theme" id="theme" type="button" aria-label="تغییر تم">☼</button></div>
+</header>
+<section class="hero"><div class="eyebrow">✦ &nbsp; YOUR TEXT, YOUR STYLE</div><h1>متنت رو <span class="gradient">متفاوت</span> بنویس</h1><p>اسم یا متن دلخواهت رو وارد کن و از بین استایل‌های یونیکد، قاب‌های ظریف و طرح‌های مینیمال انتخاب کن.</p></section>
+<section class="entry glass">
+ <label class="label" for="name">متن دلخواهت رو وارد کن</label>
+ <input id="name" class="name" type="text" placeholder="اینجا تایپ کن…" autocomplete="off" spellcheck="false" maxlength="80">
+ <div class="entryfoot"><span class="privacy">متن فقط داخل مرورگر خودت تبدیل می‌شه و جایی ارسال نمی‌شه.</span><button class="clear" id="clear" type="button">پاک کردن متن</button></div>
+</section>
+<div class="sectionhead"><h2>استایل‌ها</h2><span class="count" id="count">منتظر متن شما…</span></div>
+<nav class="filters" id="filters" aria-label="دسته‌بندی استایل‌ها">
+ <button class="filter active" data-filter="all" type="button">همه</button><button class="filter" data-filter="unicode" type="button">حروف یونیکد</button><button class="filter" data-filter="frame" type="button">قاب‌های ظریف</button><button class="filter" data-filter="minimal" type="button">مینیمال</button><button class="filter" data-filter="persian" type="button">مناسب فارسی</button>
+</nav>
+<div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="copyall" id="copyAll" type="button" disabled>کپی همه نتایج</button></div>
+<div class="grid" id="results"></div><div class="empty" id="empty">برای دیدن استایل‌ها، یک اسم یا متن وارد کن.</div>
+<footer class="foot">Unicode Name Styler · بدون نیاز به ثبت‌نام یا سرور<br>حروف یونیکد در انگلیسی جایگزین می‌شوند؛ برای فارسی از قاب‌ها و تزئینات سازگار استفاده می‌شود.</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), input=$('#name'), results=$('#results'), toast=$('#toast');
+const upper='ABCDEFGHIJKLMNOPQRSTUVWXYZ', lower='abcdefghijklmnopqrstuvwxyz';
+const alphabets=[
+ ['Bold',0x1D400,0x1D41A],['Italic',0x1D434,0x1D44E],['Bold Italic',0x1D468,0x1D482],
+ ['Script',0x1D49C,0x1D4B6],['Bold Script',0x1D4D0,0x1D4EA],['Fraktur',0x1D504,0x1D51E],
+ ['Double Struck',0x1D538,0x1D552],['Bold Fraktur',0x1D56C,0x1D586],['Sans Serif',0x1D5A0,0x1D5BA],
+ ['Sans Bold',0x1D5D4,0x1D5EE],['Sans Italic',0x1D608,0x1D622],['Sans Bold Italic',0x1D63C,0x1D656],
+ ['Monospace',0x1D670,0x1D68A]
+];
+const exceptions={Italic:{h:'ℎ'},Script:{B:'ℬ',E:'ℰ',F:'ℱ',H:'ℋ',I:'ℐ',L:'ℒ',M:'ℳ',R:'ℛ',e:'ℯ',g:'ℊ',o:'ℴ'},Fraktur:{C:'ℭ',H:'ℌ',I:'ℑ',R:'ℜ',Z:'ℨ'},'Double Struck':{C:'ℂ',H:'ℍ',N:'ℕ',P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'}};
+function mapLatin(text,baseU,baseL,name){const special=exceptions[name]||{};let out='';for(const ch of text){if(special[ch])out+=special[ch];else{const a=upper.indexOf(ch),b=lower.indexOf(ch);out+=a>=0?String.fromCodePoint(baseU+a):b>=0?String.fromCodePoint(baseL+b):ch;}}return out;}
+function mapChars(text,map){return Array.from(text,ch=>map[ch]||ch).join('');}
+function unicodeStyles(text){
+ const list=alphabets.map(([n,u,l])=>({name:n,cat:'unicode',value:mapLatin(text,u,l,n)}));
+ const circle={},square={},paren={};
+ for(let i=0;i<26;i++){circle[upper[i]]=String.fromCodePoint(0x24B6+i);circle[lower[i]]=String.fromCodePoint(0x24D0+i);square[upper[i]]=String.fromCodePoint(0x1F130+i);paren[lower[i]]=String.fromCodePoint(0x249C+i);}
+ list.push({name:'Circled',cat:'unicode',value:mapChars(text,circle)},{name:'Squared Capitals',cat:'unicode',value:mapChars(text,square)},{name:'Parenthesized',cat:'unicode',value:mapChars(text,paren)});
+ list.push({name:'Fullwidth',cat:'unicode',value:Array.from(text,ch=>{const n=ch.codePointAt(0);return n>=33&&n<=126?String.fromCodePoint(n+0xFEE0):ch;}).join('')});
+ const small={a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',y:'ʏ',z:'ᴢ'};
+ list.push({name:'Small Caps',cat:'unicode',value:mapChars(text.toLowerCase(),small)});
+ const superMap={a:'ᵃ',b:'ᵇ',c:'ᶜ',d:'ᵈ',e:'ᵉ',f:'ᶠ',g:'ᵍ',h:'ʰ',i:'ⁱ',j:'ʲ',k:'ᵏ',l:'ˡ',m:'ᵐ',n:'ⁿ',o:'ᵒ',p:'ᵖ',r:'ʳ',s:'ˢ',t:'ᵗ',u:'ᵘ',v:'ᵛ',w:'ʷ',x:'ˣ',y:'ʸ',z:'ᶻ',0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'};
+ list.push({name:'Superscript',cat:'unicode',value:mapChars(text.toLowerCase(),superMap)});
+ return list.filter(x=>x.value!==text);
+}
+const frames=[
+ ['Double Quotation','『{x}』'],['Corner Quotation','「{x}」'],['Double Angle','《{x}》'],['Angle','〈{x}〉'],['Square','【{x}】'],['Soft Square','〔{x}〕'],['Lenticular','〖{x}〗'],['Curly','〘{x}〙'],['Fine Brackets','⟦{x}⟧'],['Mathematical','⟨{x}⟩'],['Double Mathematical','⟪{x}⟫'],['French Quotes','« {x} »'],['Single Quotes','‹ {x} ›'],['Top Corners','⌜ {x} ⌝'],['Bottom Corners','⌞ {x} ⌟'],['Top Frame','╭─ {x} ─╮'],['Line Frame','┌─ {x} ─┐'],['Bottom Frame','╰─ {x} ─╯'],['Open Frame','└─ {x} ─┘'],['Vertical Lines','│ {x} │'],['Long Lines','— {x} —'],['Chevron','⋘ {x} ⋙'],['Light Diamond','◇ {x} ◇'],['Double Diamond','⋄ {x} ⋄'],['Soft Spark','✧ {x} ✧'],['Star Frame','⋆ {x} ⋆'],['Solid Diamond','◆ {x} ◆'],['Fine Line','﹏ {x} ﹏']];
+const separators=[['Middle Dot','·'],['Bullet','•'],['Tiny Star','⋆'],['Asterisk','∗'],['Small Diamond','⋄'],['Divider','⁝'],['Thin Divider','︱'],['Soft Dot','﹒'],['Open Circle','○'],['White Diamond','◇'],['Long Dash','—'],['Double Dot','⁚'],['Small Cross','＋'],['Tilde','∼'],['Light Asterisk','⁎'],['Double Bar','‖']];
+const persian=[
+ ['کشیده‌نویسی',s=>s.replace(/([آ-ی])/g,'$1ـ')],['گیومهٔ فارسی',s=>'« '+s+' »'],['قاب فارسی',s=>'【 '+s+' 】'],['قاب زاویه‌ای',s=>'《 '+s+' 》'],['قاب ظریف',s=>'〔 '+s+' 〕'],['خط دوطرفه',s=>'— '+s+' —'],['جداکنندهٔ نقطه‌ای',s=>Array.from(s).join(' · ')],['فاصله‌گذاری',s=>Array.from(s).join(' ')],['قاب لوزی',s=>'◇ '+s+' ◇'],['قاب ستاره‌ای',s=>'✧ '+s+' ✧'],['قاب خطی',s=>'│ '+s+' │'],['قاب نقل‌قول',s=>'『 '+s+' 』'],['قاب ریاضی',s=>'⟦ '+s+' ⟧'],['خط تزئینی',s=>'﹏ '+s+' ﹏'],['نقطه در دو طرف',s=>'• '+s+' •'],['قاب دوتایی',s=>'《 '+s+' 》']];
+function buildStyles(text){
+ const out=unicodeStyles(text);
+ frames.forEach(([n,f])=>out.push({name:n,cat:'frame',value:f.replaceAll('{x}',text)}));
+ separators.forEach(([n,sep])=>out.push({name:n,cat:'minimal',value:Array.from(text).join(sep)}));
+ persian.forEach(([n,fn])=>out.push({name:n,cat:'persian',value:fn(text)}));
+ alphabets.forEach(([n,u,l])=>{const converted=mapLatin(text,u,l,n);if(converted===text)return;[['قاب ظریف','〈 {x} 〉'],['قاب نقل‌قول','『 {x} 』'],['قاب درخشان','✧ {x} ✧']].forEach(([suffix,f])=>out.push({name:n+' · '+suffix,cat:'unicode',value:f.replaceAll('{x}',converted)}));});
+ const seen=new Set();return out.filter(x=>{if(seen.has(x.value))return false;seen.add(x.value);return true;});
+}
+let all=[],filter='all',toastTimer;
+function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1600);}
+async function copyText(value){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);}else{const t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy failed');}notify('متن کپی شد.');return true;}catch(e){notify('کپی خودکار در این مرورگر در دسترس نیست.');return false;}}
+function render(){
+ const value=input.value.trim();all=value?buildStyles(value):[];const shown=all.filter(x=>filter==='all'||x.cat===filter);results.replaceChildren();
+ shown.forEach(item=>{const card=document.createElement('article');card.className='card';const meta=document.createElement('div');meta.className='meta';const name=document.createElement('span');name.className='stylename';name.textContent=item.name;const kind=document.createElement('span');kind.className='kind';kind.textContent=({unicode:'حروف یونیکد',frame:'قاب ظریف',minimal:'مینیمال',persian:'فارسی'})[item.cat];meta.append(name,kind);const sample=document.createElement('div');sample.className='sample';sample.textContent=item.value;const foot=document.createElement('div');foot.className='cardfoot';const hint=document.createElement('span');hint.className='subtle';hint.textContent='آمادهٔ کپی';const button=document.createElement('button');button.className='copy';button.type='button';button.textContent='کپی متن';button.addEventListener('click',async()=>{if(await copyText(item.value)){button.textContent='کپی شد ✓';button.classList.add('ok');hint.textContent='در کلیپ‌بورد ذخیره شد';setTimeout(()=>{button.textContent='کپی متن';button.classList.remove('ok');hint.textContent='آمادهٔ کپی';},1200);}});foot.append(hint,button);card.append(meta,sample,foot);results.append(card);});
+ $('#count').textContent=value?shown.length.toLocaleString('fa-IR')+' استایل':'منتظر متن شما…';$('#empty').style.display=shown.length?'none':'block';$('#copyAll').disabled=!all.length;$('#copyAll').style.opacity=all.length?'1':'.55';
+}
+input.addEventListener('input',render);$('#clear').addEventListener('click',()=>{input.value='';render();input.focus();});$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();});$('#copyAll').addEventListener('click',()=>{if(all.length)copyText(all.map(x=>x.name+': '+x.value).join('\n'));});
+function setTheme(mode){document.documentElement.dataset.theme=mode;$('#theme').textContent=mode==='dark'?'☼':'☾';$('#theme').title=mode==='dark'?'فعال‌سازی تم روشن':'فعال‌سازی تم تیره';try{localStorage.setItem('uns-theme',mode);}catch(e){}}
+let saved='dark';try{saved=localStorage.getItem('uns-theme')||'dark';}catch(e){}setTheme(saved);$('#theme').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));render();
+</script>
+</body>
+</html>
